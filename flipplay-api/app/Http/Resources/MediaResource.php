@@ -23,6 +23,8 @@ class MediaResource extends JsonResource
             'total_units' => $this->total_units,
             'status' => $this->status,
             'description' => $this->description,
+            'thumbnail' => $this->thumbnail,
+            'thumbnail_url' => $this->thumbnail ? asset('storage/' . $this->thumbnail) : null,
             'users' => UserResource::collection($this->whenLoaded('users')),
             'created_at' => $this->created_at?->toISOString(),
             'updated_at' => $this->updated_at?->toISOString(),

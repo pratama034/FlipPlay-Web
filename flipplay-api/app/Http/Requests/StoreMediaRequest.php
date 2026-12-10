@@ -22,10 +22,10 @@ class StoreMediaRequest extends FormRequest
      */
     public function rules(): array
     {
-        $isPatch = $this->isMethod('PATCH');
-        $presenceRules = $isPatch ? ['sometimes', 'required'] : ['required'];
+        $isUpdate = $this->isMethod('PATCH') || $this->isMethod('PUT');
+        $presenceRules = $isUpdate ? ['sometimes', 'required'] : ['required'];
 
-        $titleUniqueRule = $isPatch
+        $titleUniqueRule = $isUpdate
             ? Rule::unique('media', 'title')->ignore($this->route('media'))
             : Rule::unique('media', 'title');
 
@@ -37,6 +37,7 @@ class StoreMediaRequest extends FormRequest
             'total_units' => ['nullable', 'integer', 'min:1'],
             'status' => ['nullable', 'string'],
             'description' => ['nullable', 'string'],
+            'thumbnail' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ];
     }
 
@@ -64,6 +65,9 @@ class StoreMediaRequest extends FormRequest
             'total_units.min' => 'Jumlah episode/chapter minimal bernilai 1.',
             'status.string' => 'Status media harus berupa teks.',
             'description.string' => 'Deskripsi media harus berupa teks.',
+            'thumbnail.image' => 'File thumbnail harus berupa gambar yang valid.',
+            'thumbnail.mimes' => 'Format thumbnail hanya boleh jpg, jpeg, png, atau webp.',
+            'thumbnail.max' => 'Ukuran file thumbnail maksimal adalah 5 MB.',
         ];
     }
 }

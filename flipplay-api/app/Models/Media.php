@@ -20,6 +20,7 @@ class Media extends Model
         'total_units',
         'status',
         'description',
+        'thumbnail',
     ];
 
     protected $casts = [
